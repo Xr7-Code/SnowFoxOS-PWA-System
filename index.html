@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SnowFox · Ökosystem</title>
+  <meta name="description" content="SnowFox: Musik, Videos, Notizen, Aufgaben, Fokus, Lernen, Reader und lokale Ablage in einer ruhigen, installierbaren Web-App. Alles bleibt auf deinem Gerät.">
+  <meta name="application-name" content="SnowFox">
+  <meta name="theme-color" content="#15161A">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SnowFox">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SnowFox · Ökosystem">
+  <meta property="og:description" content="Ein ruhiges, lokales Ökosystem für Musik, Wissen und Alltag.">
+  <meta property="og:image" content="icons/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Seitennavigation">
+      <a class="brand" href="#/home" aria-label="SnowFox Cockpit">
+        <span class="brand-mark"><img src="assets/img/fox.png" alt="" width="30" height="27"></span>
+        <span class="brand-text">
+          <span class="brand-name">SNOWFOX</span>
+          <span class="brand-sub">Ökosystem</span>
+        </span>
+      </a>
+      <nav class="nav" id="sidebar-nav" aria-label="Apps"></nav>
+      <div class="sidebar-foot">
+        <div class="storage-mini">
+          <div class="storage-mini-head"><span>Speicher</span><span id="storage-mini-value">–</span></div>
+          <div class="storage-mini-bar"><span id="storage-mini-bar" style="width:0%"></span></div>
+        </div>
+        <a class="sidebar-profile" href="#/einstellungen">
+          <span class="avatar">SF</span>
+          <span class="who"><strong>Lokal</strong><span>Kein Konto</span></span>
+          <span id="profile-chevron" aria-hidden="true"></span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="crumbs">
+          <span class="crumb-app" id="crumb-app">Cockpit</span>
+          <span class="crumb-sub" id="crumb-sub"></span>
+        </div>
+        <button class="search-trigger" id="search-trigger" type="button" data-open-palette aria-label="Befehlspalette öffnen"></button>
+        <div class="topbar-actions">
+          <span class="net-pill hidden" id="net-pill" role="status">offline</span>
+          <button class="btn btn-sm btn-primary install-btn hidden" id="install-btn" type="button"></button>
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"></button>
+          <span class="clock-top" id="clock-top" aria-label="Uhrzeit"></span>
+          <a class="icon-btn" id="settings-btn" href="#/einstellungen" aria-label="Einstellungen" title="Einstellungen"></a>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation"></nav>
+  <dialog id="modal"></dialog>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div style="padding:40px;max-width:70ch;margin:0 auto;font-family:monospace">
+      <h1>SnowFox braucht JavaScript</h1>
+      <p>Diese App läuft vollständig im Browser. Bitte aktiviere JavaScript, um Musik, Notizen und die anderen Räume zu öffnen.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
